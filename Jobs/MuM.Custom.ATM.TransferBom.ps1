@@ -7,7 +7,7 @@
 #>
 
 . "$($env:POWERJOBS_JOBSDIR)\Settings\MuM.Custom.ATM.SAP.Settings.ps1"
-. "$($env:POWERJOBS_JOBSDIR)\Functions\Mum.Custom.ATM.TransferBom.Functions.ps1"
+. "$($env:POWERJOBS_JOBSDIR)\Functions\Mum.Custom.ATM.Functions.ps1"
 
 $recursive=$job.BomRecursive -as [boolean]
 
@@ -19,6 +19,6 @@ $bomInfos=CollectBomInfos $item.Number $recursive
 
 $sapResult=UpdateBomToSap $bomInfos
 
-UpdateResultToVault $sapResult
+UpdateResultToVault $item $sapResult $entityAttribsBom
 
 Write-Host "Update Item from Vault to SAP finished."

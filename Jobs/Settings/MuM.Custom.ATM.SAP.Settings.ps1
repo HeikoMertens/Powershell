@@ -5,7 +5,10 @@
 #>
 
 $connectionSap = @{
-	User = "ATM2PDM";
-	Password = "ATM2PDM2014"
+	User = 'ATM2PDM';
+	Password = 'ATM2PDM2014'
 }
 
+$entityAttribsItem = 'MuM.Custom.ATM.Item'
+
+$entityAttribsBom = 'MuM.Custom.ATM.Bom'

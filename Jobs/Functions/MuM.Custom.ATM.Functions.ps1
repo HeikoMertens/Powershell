@@ -1,11 +1,12 @@
 ﻿<#
 	Customer: ATM
 	
-	Transfer a Item to SAP Helperfunction
+	Transfer to SAP Helperfunction
 
 	(c) Mensch und Maschine Deutschland GmbH
 #>
 
+Add-Type -Path "$($env:POWERJOBS_JOBSDIR)\Functions\ATM_PSP_SAP_STL.dll"
 Add-Type -Path "$($env:POWERJOBS_JOBSDIR)\Functions\ATM_PSP_SAP.dll"
 
 function CollectDrawingInfos([string] $itemnumber) {
@@ -29,9 +30,9 @@ function CollectDrawingInfos([string] $itemnumber) {
 	return $drawing
 }
 
-function CollectHersteller($item) {
+function CollectManufacturer($item) {
 
-	Write-Host "Collect 'Hersteller' ..."
+	Write-Host "Collect Manufacturer ..."
 	for ($i = 1; $i -lt 6; $i++) {
 		if ($item."VS-Schlüssel $i" -eq '1') {
 			$ret = @{
@@ -65,7 +66,7 @@ function CollectItemInfos($item) {
 	#16@ordering+ '"' 
 
 	$drawing=CollectDrawingInfos $item.Number
-	$result = CollectHersteller
+	$result = CollectManufacturer
 
 	$sapItem.Aimkey = $item.AIMKEY #Environment.GetCommandLineArgs(2)
 	$sapItem.Bez1 = $item.'Beschreibung (Artikel, F)' #Environment.GetCommandLineArgs(9)
@@ -86,7 +87,7 @@ function CollectItemInfos($item) {
 	return $sapItem
 }
 
-function UpdateToSap($sapinfos) {
+function UpdateItemToSap($sapinfos) {
 	
 	$client = [ATM_PSP_SAP.SAPPARTWS.Z_LO_ATM_CRE_CHNG_MATClient]::new()
 	#User und PW
@@ -97,14 +98,62 @@ function UpdateToSap($sapinfos) {
 	return $client.ZLoAtmCreChngMat($sapInfos)
 }
 
-function UpdateResultToVault($item, [ATM_PSP_SAP.SAPPARTWS.ZLoAtmCreChngMatResponse]$sapresult) {
+function CollectBomInfos([string] $itemnumber, [bool] $recursive) {
 
-	#TODO Update to entityproperties
+	function _CollectBomInfos([string] $in)
+	{
+		$bom=Get-VaultItemBOM -Number $in
+
+		foreach ($line in $bom) {
+			$row=[ATM_PSP_SAP_STL.SAPSTLWS.ZloSAtmStueli]::new()
 	
-	# MuMVaultEntityAttribs 
-	#$sapresult.Langtext
-	#$sapresult.Ergebnis
-	#$sapresult.Matnr
-	#$sapresult.Partnr
-	#$sapresult.Retaimkey
+			# Old line from psp script
+			# SET @bcpCommand = 'bcp "SELECT ''' + @Artikelnummer + ''',DRE_BEZ2, Cast(Round(X_QUANTITY,3,1)as decimal(14,3)),X_LONG_DESC FROM PSP_ATM.dbo.VIEW_XREF_CHILD_PART WHERE X_PARENT_AIMKEY=' + @aimkey +' ORDER BY X_POSITION" queryout' -- "%STL_TEMP%\stl.txt" -c -CACP -t; %SQL_LOGIN%'
+	
+			$row.Bez2H=$line.Bom_Name
+			$row.Bez2K=$line.Artikelnummer
+			$row.Menge=$line.Bom_Quantity # Maybe we need to round here
+			$row.Altpos=$line.'_Description(Item,CO)'
+	
+			$bomToSend.Add($row)
+
+			if ($recursive) {
+				TransferBom $line.Bom_Name
+			}
+		}
+	}
+
+	$bomToSend=New-Object Collections.Generic.List[ATM_PSP_SAP_STL.SAPSTLWS.ZloSAtmStueli]
+
+	_CollectBomInfos $itemnumber
+
+	return $bomToSend.ToArray()
+}
+
+function UpdateBomToSap([ATM_PSP_SAP_STL.SAPSTLWS.ZloSAtmStueli[]] $sapinfos) {
+	
+	$client = [ATM_PSP_SAP_STL.SAPSTLWS.Z_LO_ATM_CRE_CHNG_STUELIClient]::new()
+	#User und PW
+	$client.ClientCredentials.UserName.UserName = $connectionSap.User
+	$client.ClientCredentials.UserName.Password = $connectionSap.Password
+	$client.Open()
+
+	return $client.ZLoAtmCreChngStueli($sapInfos)
+}
+
+function UpdateResultToVault($item, $namespace, $result) {
+	
+	$fields=@{
+		Langtext=$sapresult.Langtext
+		Ergebnis=$sapresult.Ergebnis
+		Matnr=$sapresult.Matnr
+		Partnr=$sapresult.Partnr
+		Retaimkey=$sapresult.Retaimkey
+	}
+
+	Set-MuMVaultEntityAttribs -entityId $item.MasterId -namespace $namespace -fields $fields
+			[Parameter(Mandatory)]
+			[string] $namespace,
+			[Parameter(Mandatory)]
+			[hashtable] $fields
 }
