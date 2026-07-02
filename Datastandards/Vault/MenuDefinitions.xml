@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+Label: Label string for the command, must be quoted
+Description: Description text for the menucommand. Must be quoted
+Hint: Hint string, must be quoted
+PSFile: Name of the *ps1 file that contains the powershell script to execute when the menu command is invoked, value must be quoted.
+Image: Name of a bitmap file that contains the image for the menu command. Image should be 16x16 or 32x32, value must be quoted.
+ToolbarPaintStyle: Controls how the item is drawn on toolbars, values are Text, Glyph, TextAndGlyph
+NavigationTypes: comma separated list of entities for which this command should be active. Values are Bom, ChangeOrder, File, FileVersion, Folder, Item, Other
+MultiSelectEnabled: If true, command is active for multiple selections, can be true or false
+-->
+<mymenu>
+  <MenuItem>
+    <!--VDS Standard-->
+    <NewFile Label="$UIString[MNU1]" Description="$UIString[MNU11]" Hint="$UIString[MNU7]" PSFile="CreateFile.ps1" Image="NewStandardFile.ico" ToolbarPaintStyle="TextAndGlyph" NavigationTypes="File,Folder" MultiSelectEnabled="False" />
+    <EditFile Label="$UIString[MNU2]" Description="$UIString[MNU12]" Hint="$UIString[MNU8]" PSFile="EditFile.ps1" Image="EditFileDatasheet.ico" ToolbarPaintStyle="TextAndGlyph" NavigationTypes="File" MultiSelectEnabled="False" />
+    <NewFolder Label="$UIString[MNU3]" Description="$UIString[MNU13]" Hint="$UIString[MNU9]" PSFile="CreateFolder.ps1" Image="NewStandardFolder.ico" ToolbarPaintStyle="TextAndGlyph" NavigationTypes="Folder" MultiSelectEnabled="False" />
+    <EditFolder Label="$UIString[MNU4]" Description="$UIString[MNU14]" Hint="$UIString[MNU10]" PSFile="EditFolder.ps1" Image="EditFolderDatasheet.ico" ToolbarPaintStyle="TextAndGlyph" NavigationTypes="Folder" MultiSelectEnabled="False" />
+    <ShowLog Label="$UIString[MNU5]" Description="$UIString[MNU15]" Hint="$UIString[MNU5]" PSFile="ShowLog.ps1" Image="Log.ico" ToolbarPaintStyle="TextAndGlyph" MultiSelectEnabled="False" />
+    <AboutDialog Label="$UIString[MNU6]" Description="$UIString[MNU16]" Hint="$UIString[MNU6]" PSFile="ShowAboutDialog.ps1" Image="About.ico" ToolbarPaintStyle="TextAndGlyph" MultiSelectEnabled="False" />
+    <!--CustomObjects-->
+    <CreateCustomObject Label="$UIString[MNU17]" Description="$UIString[MNU18]" Hint="$UIString[MNU18]" PSFile="CreateCustomObject.ps1" Image="CreateCustomObject.ico" ToolbarPaintStyle="TextAndGlyph" NavigationTypes="CustomObject" MultiSelectEnabled="False" />
+    <EditCustomObject Label="$UIString[MNU21]" Description="$UIString[MNU19]" Hint="$UIString[MNU20]" PSFile="EditCustomObject.ps1" Image="EditCustomObject.ico" ToolbarPaintStyle="TextAndGlyph" NavigationTypes="CustomObject" MultiSelectEnabled="False" />
+    <!--pro AKTIV JobServer Menü-->
+    <!--<MuM_AddJob_PDF Label="$UIString[MNU25]" Description="$UIString[MNU25]" Hint="$UIString[MN25]" PSFile="MuM_Jobs\MuMCreatePDF.ps1" Image="PDF.ico" ToolbarPaintStyle="TextAndGlyph" NavigationTypes="File,Folder" MultiSelectEnabled="True" />-->
+    <MuM_AddJob_PDF_DXF Label="$UIString[MNU34]" Description="$UIString[MNU34]" Hint="$UIString[MN34]" PSFile="MuM_Jobs\MuMCreatePDF,DXF.ps1" Image="PDF.ico" ToolbarPaintStyle="TextAndGlyph" NavigationTypes="File,Folder" MultiSelectEnabled="True" />
+    <!--<MuM_AddJob_DXF Label="$UIString[MNU26]" Description="$UIString[MNU26]" Hint="$UIString[MN26]" PSFile="MuM_Jobs\MuMCreateDXF.ps1" Image="DXF.ico" ToolbarPaintStyle="TextAndGlyph" NavigationTypes="File,Folder" MultiSelectEnabled="True" />-->
+    <MuM_AddJob_DWG Label="$UIString[MNU27]" Description="$UIString[MNU27]" Hint="$UIString[MN27]" PSFile="MuM_Jobs\MuMCreateDWG.ps1" Image="DWG.ico" ToolbarPaintStyle="TextAndGlyph" NavigationTypes="File,Folder" MultiSelectEnabled="True" />
+    <!--<MuM_AddJob_STP Label="$UIString[MNU28]" Description="$UIString[MNU28]" Hint="$UIString[MN28]" PSFile="MuM_Jobs\MuMCreateSTP.ps1" Image="STEP.ico" ToolbarPaintStyle="TextAndGlyph" NavigationTypes="File,Folder" MultiSelectEnabled="True" />-->
+	<MuM_AddJob_IGES Label="$UIString[MNU40]" Description="$UIString[MNU40]" Hint="$UIString[MN40]" PSFile="MuM_Jobs\MuMCreateIGES.ps1" Image="MuM.ico" ToolbarPaintStyle="TextAndGlyph" NavigationTypes="File,Folder" MultiSelectEnabled="True" />
+	<MuM_AddJob_3DDWG Label="$UIString[MNU29]" Description="$UIString[MNU29]" Hint="$UIString[MN29]" PSFile="MuM_Jobs\MuMCreate3DDWG.ps1" Image="DWG.ico" ToolbarPaintStyle="TextAndGlyph" NavigationTypes="File,Folder" MultiSelectEnabled="True" />
+    <MuM_AddJob_SheetMetalDXF Label="$UIString[MNU30]" Description="$UIString[MNU30]" Hint="$UIString[MN30]" PSFile="MuM_Jobs\MuMCreateSheetMetalDXF.ps1" Image="DXF.ico" ToolbarPaintStyle="TextAndGlyph" NavigationTypes="File,Folder" MultiSelectEnabled="True" />
+    <MuM_AddJob_SheetMetalDWG Label="$UIString[MNU31]" Description="$UIString[MNU31]" Hint="$UIString[MN31]" PSFile="MuM_Jobs\MuMCreateSheetMetalDWG.ps1" Image="DWG.ico" ToolbarPaintStyle="TextAndGlyph" NavigationTypes="File,Folder" MultiSelectEnabled="True" />
+    <MuM_AddJob_SyncProps Label="$UIString[MNU32]" Description="$UIString[MNU32]" Hint="$UIString[MN32]" PSFile="MuM_Jobs\MuMSyncProps.ps1" Image="Autodesk.ico" ToolbarPaintStyle="TextAndGlyph" NavigationTypes="File,Folder" MultiSelectEnabled="True" />
+    <MuM_AddJob_SyncPropsFolder Label="$UIString[MNU32]" Description="$UIString[MNU32]" Hint="$UIString[MN32]" PSFile="MuM_Jobs\MuMSyncPropsFolder.ps1" Image="Autodesk.ico" ToolbarPaintStyle="TextAndGlyph" NavigationTypes="Folder" MultiSelectEnabled="False" />
+	<MuM_AddJob_ExtractBOMBlobs Label="$UIString[MNU41]" Description="$UIString[MNU41]" Hint="$UIString[MN41]" PSFile="MuM_Jobs\MuMSyncProps.ps1" Image="Autodesk.ico" ToolbarPaintStyle="TextAndGlyph" NavigationTypes="File,Folder" MultiSelectEnabled="True" />
+    <MuM_AddJob_ExtractBOMBlobsFolder Label="$UIString[MNU41]" Description="$UIString[MNU41]" Hint="$UIString[MN41]" PSFile="MuM_Jobs\MuMSyncPropsFolder.ps1" Image="Autodesk.ico" ToolbarPaintStyle="TextAndGlyph" NavigationTypes="Folder" MultiSelectEnabled="False" />
+    <MuM_AddJob_AssignReplacedBy Label="$UIString[MNU39]" Description="$UIString[MNU39]" Hint="$UIString[MNU39]" PSFile="MuM_Jobs\MuMAssignReplacedBy.ps1" Image="AssignReplacedBy.ico" ToolbarPaintStyle="TextAndGlyph" NavigationTypes="File" MultiSelectEnabled="False" />
+    <!--Item MenuItems START-->
+	    <MuM_TransferBOM2SAP Label="$UIString[MuM-MNU01]" Description="$UIString[MuM-MNU01]" Hint="$UIString[MuM-MNU01]" PSFile="MuM_Jobs\CreateSapBomJob.ps1" Image="" ToolbarPaintStyle="TextAndGlyph" NavigationTypes="Item" MultiSelectEnabled="False" />
+	<!--Item MenuItems END-->
+	<!--pro AKTIV JobServer ATM START-->
+		<!--Freigabe START-->
+			<MuM_AddJob_PDF Label="$UIString[MNU25]" Description="$UIString[MNU25]" Hint="$UIString[MN25]" PSFile="MuM_Jobs\MuMCreatePDF.ps1" Image="PDF.ico" ToolbarPaintStyle="TextAndGlyph" NavigationTypes="File,Folder" MultiSelectEnabled="True" />
+			<MuM_AddJob_DXF Label="$UIString[MNU26]" Description="$UIString[MNU26]" Hint="$UIString[MN26]" PSFile="MuM_Jobs\MuMCreateDXF.ps1" Image="DXF.ico" ToolbarPaintStyle="TextAndGlyph" NavigationTypes="File,Folder" MultiSelectEnabled="True" />
+			<MuM_AddJob_STP Label="$UIString[MNU28]" Description="$UIString[MNU28]" Hint="$UIString[MN28]" PSFile="MuM_Jobs\MuMCreateSTP.ps1" Image="STEP.ico" ToolbarPaintStyle="TextAndGlyph" NavigationTypes="File,Folder" MultiSelectEnabled="True" />
+		<!--Freigabe END-->
+		<!--Vorab START-->
+			<MuM_AddJob_PDF_Vorab Label="$UIString[MNU25]" Description="$UIString[MNU25]" Hint="$UIString[MN25]" PSFile="MuM_Jobs\MuMCreatePDF_Vorab.ps1" Image="PDF.ico" ToolbarPaintStyle="TextAndGlyph" NavigationTypes="File,Folder" MultiSelectEnabled="True" />
+			<MuM_AddJob_DXF_Vorab Label="$UIString[MNU26]" Description="$UIString[MNU26]" Hint="$UIString[MN26]" PSFile="MuM_Jobs\MuMCreateDXF_Vorab.ps1" Image="DXF.ico" ToolbarPaintStyle="TextAndGlyph" NavigationTypes="File,Folder" MultiSelectEnabled="True" />
+			<MuM_AddJob_STP_Vorab Label="$UIString[MNU28]" Description="$UIString[MNU28]" Hint="$UIString[MN28]" PSFile="MuM_Jobs\MuMCreateSTP_Vorab.ps1" Image="STEP.ico" ToolbarPaintStyle="TextAndGlyph" NavigationTypes="File,Folder" MultiSelectEnabled="True" />
+		<!--Vorab END-->
+		<!--Prototyp START-->
+			<MuM_AddJob_PDF_Prototyp Label="$UIString[MNU25]" Description="$UIString[MNU25]" Hint="$UIString[MN25]" PSFile="MuM_Jobs\MuMCreatePDF_Prototyp.ps1" Image="PDF.ico" ToolbarPaintStyle="TextAndGlyph" NavigationTypes="File,Folder" MultiSelectEnabled="True" />
+			<MuM_AddJob_DXF_Prototyp Label="$UIString[MNU26]" Description="$UIString[MNU26]" Hint="$UIString[MN26]" PSFile="MuM_Jobs\MuMCreateDXF_Prototyp.ps1" Image="DXF.ico" ToolbarPaintStyle="TextAndGlyph" NavigationTypes="File,Folder" MultiSelectEnabled="True" />
+			<MuM_AddJob_STP_Prototyp Label="$UIString[MNU28]" Description="$UIString[MNU28]" Hint="$UIString[MN28]" PSFile="MuM_Jobs\MuMCreateSTP_Prototyp.ps1" Image="STEP.ico" ToolbarPaintStyle="TextAndGlyph" NavigationTypes="File,Folder" MultiSelectEnabled="True" />
+		<!--Prototyp END-->
+		
+	<!--pro AKTIV JobServer ATM END-->
+	
+	
+	<!--pro AKTIV Sonstiges-->
+    <ReserveNumers Label="$UIString[MNU24]" Description="$UIString[MNU24]" Hint="$UIString[MNU24]" PSFile="ReserveNumbers.ps1" Image="reserveNumbers.ico" ToolbarPaintStyle="TextAndGlyph" MultiSelectEnabled="False" />
+    <MuM_ClientSettings Label="$UIString[MNU35]" Description="$UIString[MNU35]" Hint="$UIString[MNU35]" PSFile="MuM_powerVault\ClientSettings.ps1" Image="ClientSettings.ico" ToolbarPaintStyle="TextAndGlyph" MultiSelectEnabled="False" />
+    <!--pro AKTIV Navigation Menüs-->
+    <MuM_GoToReplacedBy Label="$UIString[MNU36]" Description="$UIString[MNU36]" Hint="$UIString[MN36]" PSFile="MuM_Navigation\MuM_GoTo_ReplacedBy.ps1" Image="GoToReplacedBy.ico" ToolbarPaintStyle="TextAndGlyph" NavigationTypes="File" MultiSelectEnabled="False" />
+    <MuM_GoToReplacementFor Label="$UIString[MNU37]" Description="$UIString[MNU37]" Hint="$UIString[MN37]" PSFile="MuM_Navigation\MuM_GoTo_ReplacementFor.ps1" Image="GoToReplacementFor.ico" ToolbarPaintStyle="TextAndGlyph" NavigationTypes="File" MultiSelectEnabled="False" />
+    <MuM_GoToSource Label="$UIString[MNU38]" Description="$UIString[MNU38]" Hint="$UIString[MN38]" PSFile="MuM_Navigation\MuM_GoTo_SourceFile.ps1" Image="GoToSource.ico" ToolbarPaintStyle="TextAndGlyph" NavigationTypes="File" MultiSelectEnabled="False" />
+    <!--pro AKTIV Export Funktion -->
+    <MuM_ExportFileAttachments Label="Anhänge exportieren" Description="Anhänge exportieren" Hint="Anhänge exportieren" PSFile="ExportFileAttachments.ps1" Image="folder_into.ico" ToolbarPaintStyle="TextAndGlyph" NavigationTypes="File" MultiSelectEnabled="False" />
+  </MenuItem>
+  
+  <!--
+  Label:  String displayed as the label, e.g. for submenus, quoted
+  DeployAsPulldown: If true, used as submenu, values are true or false
+  Location: Specifies the location of the command site within the Vault CLient UI, values are
+  StandardToolbar, AdvancedToolbar, BehaviorsToolbar, ItemBomToolbar,
+  FileMenu, EditMenu, ActionsMenu, ToolsMenu, HelpMenu, FileContextMenu, FolderContextMenu, ChangeOrderContextMenu, ItemContextMenu
+  Items: list with MenuItems. Name should be same as the element name defined in the MenuItem.
+  -->
+
+  <CommandSite>
+    <FileContext Label="myMenu" DeployAsPullDown="False" Location="FileContextMenu">
+      <Item Name="NewFile"></Item>
+      <Item Name="EditFile"></Item>
+      <Item Name="MuM_ExportFileAttachments"></Item>
+    </FileContext>
+    <!--<FileContext Label="JobServer" DeployAsPullDown="True" Location="FileContextMenu">
+      <Item Name="MuM_AddJob_PDF"></Item>
+      <Item Name="MuM_AddJob_DXF"></Item>
+      <Item Name="MuM_AddJob_PDF_DXF"></Item>
+      <Item Name="MuM_AddJob_DWG"></Item>
+      <Item Name="MuM_AddJob_STP"></Item>
+	  <Item Name="MuM_AddJob_IGES"></Item>
+      <Item Name="MuM_AddJob_3DDWG"></Item>
+      <Item Name="MuM_AddJob_SheetMetalDXF"></Item>
+      <Item Name="MuM_AddJob_SheetMetalDWG"></Item>
+      <Item Name="MuM_AddJob_SyncProps"></Item>
+	  <Item Name="MuM_AddJob_ExtractBOMBlobs"></Item>
+      <Item Name="MuM_AddJob_AssignReplacedBy"></Item>
+	</FileContext>-->
+	<FileContext Label="JobServer-ATM-Freigabe" DeployAsPullDown="True" Location="FileContextMenu">
+	  <Item Name="MuM_AddJob_PDF"></Item>
+      <Item Name="MuM_AddJob_DXF"></Item>
+      <Item Name="MuM_AddJob_STP"></Item>
+	  <Item Name="MuM_AddJob_SyncProps"></Item>
+	  <Item Name="MuM_AddJob_ExtractBOMBlobs"></Item>
+    </FileContext>
+	<FileContext Label="JobServer-ATM-Vorab" DeployAsPullDown="True" Location="FileContextMenu">
+	  <Item Name="MuM_AddJob_PDF_Vorab"></Item>
+      <Item Name="MuM_AddJob_DXF_Vorab"></Item>
+      <Item Name="MuM_AddJob_STP_Vorab"></Item>
+	  <Item Name="MuM_AddJob_SyncProps"></Item>
+	  <Item Name="MuM_AddJob_ExtractBOMBlobs"></Item>
+    </FileContext>
+	<FileContext Label="JobServer-ATM-Prototyp" DeployAsPullDown="True" Location="FileContextMenu">
+	  <Item Name="MuM_AddJob_PDF_Prototyp"></Item>
+      <Item Name="MuM_AddJob_DXF_Prototyp"></Item>
+      <Item Name="MuM_AddJob_STP_Prototyp"></Item>
+	  <Item Name="MuM_AddJob_SyncProps"></Item>
+	  <Item Name="MuM_AddJob_ExtractBOMBlobs"></Item>
+    </FileContext>
+	<ItemContext Label="myMenu" DeployAsPullDown="False" Location="ItemContextMenu">
+		<Item Name="MuM_TransferBOM2SAP"></Item>
+	</ItemContext>
+    <FileContext Label="Navigation" DeployAsPullDown="True" Location="FileContextMenu">
+      <Item Name="MuM_GoToReplacedBy"></Item>
+      <Item Name="MuM_GoToReplacementFor"></Item>
+      <Item Name="MuM_GoToSource"></Item>
+    </FileContext>
+    <FolderContex Label="myMenu" DeployAsPullDown="False" Location="FolderContextMenu">
+      <Item Name="NewFile"></Item>
+      <Item Name="NewFolder"></Item>
+      <Item Name="EditFolder"></Item>
+    </FolderContex>
+    <StandardToolbar Label="myMenu" DeployAsPullDown="False" Location="StandardToolbar">
+      <Item Name="NewFile"></Item>
+      <Item Name="EditFile"></Item>
+    </StandardToolbar>
+    <ToolsMenu Label="myMenu" DeployAsPullDown="False" Location="ToolsMenu">
+      <Item Name="ShowLog"></Item>     
+    </ToolsMenu>
+    <powerVault Label="MuM proAKTIV Tools" DeployAsPullDown="True" Location="ToolsMenu">
+      <Item Name="MuM_ClientSettings"></Item>
+      <Item Name="ReserveNumers"></Item>
+    </powerVault>
+    <HelpMenu Label="myMenu" DeployAsPullDown="False" Location="HelpMenu">
+      <Item Name="AboutDialog"></Item>
+    </HelpMenu>
+    <CustomObject Label="CustomObject" DeployAsPullDown="False" Location="CustomObject">
+      <Item Name="CreateCustomObject"></Item>
+      <Item Name="EditCustomObject"></Item>
+    </CustomObject>
+  </CommandSite>
+
+  <!--
+  Comma separated list
+  To suppress the command "New Library Folder" add the following two commands to the list below:
+    NewLibraryFolder,NewLibraryFolderForContextMenus
+  To suppress "Rename" for folder add this line:
+    Folder.Rename
+  -->
+  <SuppressMenuItems>
+    NewFolder,NewFolderGroupMenu,NewFolderGroupButton,NewFolderForContextMenus
+  </SuppressMenuItems>
+</mymenu>

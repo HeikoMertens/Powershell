@@ -1,0 +1,275 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<DynamicProperties>
+  <DynamicPropertiesCategory Category="Ordner" Type="Folder">
+    <DynamicProperty>Titel</DynamicProperty>
+    <DynamicProperty>Beschreibung</DynamicProperty>
+    <DynamicProperty Hidden="True">Kommentare</DynamicProperty>
+    <DynamicProperty>NummerTest</DynamicProperty>
+    <DynamicProperty>JaNeinTest</DynamicProperty>
+    <DynamicProperty>DatumTest</DynamicProperty>
+    <DynamicProperty>Projektnummer</DynamicProperty>
+    <DynamicProperty>SAP-Nummer</DynamicProperty>
+    <DynamicProperty>TKZ</DynamicProperty>
+    <DynamicProperty>Beschreibung 2</DynamicProperty>
+    <DynamicProperty>Zusatz-Datum 1</DynamicProperty>
+    <DynamicProperty>Anlagedatum</DynamicProperty>
+  </DynamicPropertiesCategory>
+  <DynamicPropertiesCategory Category="Bürodokumente" Type="Folder">
+    <DynamicProperty>Titel</DynamicProperty>
+    <DynamicProperty>Beschreibung</DynamicProperty>
+    <DynamicProperty Hidden="True">Kommentare</DynamicProperty>
+    <DynamicProperty>Projektnummer</DynamicProperty>
+    <DynamicProperty>SAP-Nummer</DynamicProperty>
+    <DynamicProperty>TKZ</DynamicProperty>
+    <DynamicProperty>Beschreibung 2</DynamicProperty>
+    <DynamicProperty>Zusatz-Datum 1</DynamicProperty>
+    <DynamicProperty>Anlagedatum</DynamicProperty>
+  </DynamicPropertiesCategory>
+  <DynamicPropertiesCategory Category="Konstruktion" Type="Folder">
+    <DynamicProperty>Titel</DynamicProperty>
+    <DynamicProperty>Beschreibung</DynamicProperty>
+    <DynamicProperty Hidden="True">Kommentare</DynamicProperty>
+  </DynamicPropertiesCategory>
+  <DynamicPropertiesCategory Category="Administration" Type="Folder">
+    <DynamicProperty>Titel</DynamicProperty>
+    <DynamicProperty>Beschreibung</DynamicProperty>
+    <DynamicProperty Hidden="True">Kommentare</DynamicProperty>
+    <DynamicProperty>Projektnummer</DynamicProperty>
+    <DynamicProperty>SAP-Nummer</DynamicProperty>
+    <DynamicProperty>TKZ</DynamicProperty>
+    <DynamicProperty>Beschreibung 2</DynamicProperty>
+    <DynamicProperty>Anlagedatum</DynamicProperty>
+  </DynamicPropertiesCategory>
+  <DynamicPropertiesCategory Category="Projekt" Type="Folder">
+    <DynamicProperty>Titel</DynamicProperty>
+    <DynamicProperty>Beschreibung</DynamicProperty>
+    <DynamicProperty Hidden="True">Kommentare</DynamicProperty>
+    <DynamicProperty>Kundenname</DynamicProperty>
+    <DynamicProperty>Startdatum</DynamicProperty>
+    <DynamicProperty>Projektnummer</DynamicProperty>
+    <DynamicProperty>SAP-Nummer</DynamicProperty>
+    <DynamicProperty>TKZ</DynamicProperty>
+    <DynamicProperty>Beschreibung 2</DynamicProperty>
+    <DynamicProperty>Anlagedatum</DynamicProperty>
+    <DynamicProperty>Starttermin</DynamicProperty>
+    <DynamicProperty>Endtermin</DynamicProperty>
+    <DynamicProperty>-Starttermin</DynamicProperty>
+    <DynamicProperty>-Endtermin</DynamicProperty>
+  </DynamicPropertiesCategory>
+  <DynamicPropertiesCategory Category="Standard" Type="File">
+    <DynamicProperty>Titel</DynamicProperty>
+    <DynamicProperty>Beschreibung</DynamicProperty>
+    <DynamicProperty Hidden="True">Kommentare</DynamicProperty>
+  </DynamicPropertiesCategory>
+  <DynamicPropertiesCategory Category="Bürodokumente" Type="File">
+    <DynamicProperty>Titel</DynamicProperty>
+    <DynamicProperty>Beschreibung</DynamicProperty>
+    <DynamicProperty>Kennung</DynamicProperty>
+    <DynamicProperty>Ersatz für</DynamicProperty>
+    <DynamicProperty>Ersetzt durch</DynamicProperty>
+    <DynamicProperty Hidden="True">Kommentare</DynamicProperty>
+  </DynamicPropertiesCategory>
+  <DynamicPropertiesCategory Category="Nebendateien" Type="File">
+    <DynamicProperty>Artikelnummer</DynamicProperty>
+    <DynamicProperty>Titel</DynamicProperty>
+    <DynamicProperty>Beschreibung</DynamicProperty>
+    <DynamicProperty>Material</DynamicProperty>
+    <DynamicProperty>Kennung</DynamicProperty>
+    <DynamicProperty>Ersetzt durch</DynamicProperty>
+    <DynamicProperty>Ersatz für</DynamicProperty>
+    <DynamicProperty>Entstanden aus</DynamicProperty>
+    <DynamicProperty>Teilenummer</DynamicProperty>
+    <DynamicProperty Hidden="True">Kommentare</DynamicProperty>
+  </DynamicPropertiesCategory>
+  <DynamicPropertiesCategory Category="Inhaltscenter" Type="File">
+    <DynamicProperty>Artikelnummer</DynamicProperty>
+    <DynamicProperty>Titel</DynamicProperty>
+    <DynamicProperty>Beschreibung</DynamicProperty>
+    <DynamicProperty>Inhaltscenter Länge</DynamicProperty>
+    <DynamicProperty Hidden="True">Kommentare</DynamicProperty>
+    <DynamicProperty Hidden="True">Inhaltscenter</DynamicProperty>
+    <DynamicProperty Hidden="True">Inventor Version</DynamicProperty>
+    <DynamicProperty Hidden="True">Inventor Document SubType</DynamicProperty>
+  </DynamicPropertiesCategory>
+  <DynamicPropertiesCategory Category="3D-Konstruktion Bauteil" Type="File">
+    <DynamicProperty>Artikelnummer</DynamicProperty>
+    <DynamicProperty>Titel</DynamicProperty>
+    <DynamicProperty>Beschreibung</DynamicProperty>
+    <DynamicProperty>Material</DynamicProperty>
+    <DynamicProperty>Kennung</DynamicProperty>
+    <DynamicProperty>Ersetzt durch</DynamicProperty>
+    <DynamicProperty>Ersatz für</DynamicProperty>
+    <DynamicProperty>Entstanden aus</DynamicProperty>
+    <DynamicProperty>Teilenummer</DynamicProperty>
+    <DynamicProperty Hidden="True">Kommentare</DynamicProperty>
+    <DynamicProperty Hidden="True">Inventor Version</DynamicProperty>
+    <DynamicProperty Hidden="True">Inventor Document SubType</DynamicProperty>
+    <DynamicProperty>Halbzeug</DynamicProperty>
+    <DynamicProperty>Länge</DynamicProperty>
+    <DynamicProperty>Breite</DynamicProperty>
+    <DynamicProperty>Höhe</DynamicProperty>
+    <DynamicProperty>Artikelnummer Halbzeug</DynamicProperty>
+  </DynamicPropertiesCategory>
+  <DynamicPropertiesCategory Category="3D-Konstruktion Blechteil" Type="File">
+    <DynamicProperty>Artikelnummer</DynamicProperty>
+    <DynamicProperty>Titel</DynamicProperty>
+    <DynamicProperty>Beschreibung</DynamicProperty>
+    <DynamicProperty>Material</DynamicProperty>
+    <DynamicProperty>Kennung</DynamicProperty>
+    <DynamicProperty>Ersetzt durch</DynamicProperty>
+    <DynamicProperty>Ersatz für</DynamicProperty>
+    <DynamicProperty>Entstanden aus</DynamicProperty>
+    <DynamicProperty>Teilenummer</DynamicProperty>
+    <DynamicProperty Hidden="True">Kommentare</DynamicProperty>
+    <DynamicProperty Hidden="True">Inventor Version</DynamicProperty>
+    <DynamicProperty Hidden="True">Inventor Document SubType</DynamicProperty>
+    <DynamicProperty>Länge</DynamicProperty>
+    <DynamicProperty>Breite</DynamicProperty>
+    <DynamicProperty>Höhe</DynamicProperty>
+    <DynamicProperty>Halbzeug</DynamicProperty>
+    <DynamicProperty>Artikelnummer Halbzeug</DynamicProperty>
+  </DynamicPropertiesCategory>
+  <DynamicPropertiesCategory Category="3D-Konstruktion Baugruppe" Type="File">
+    <DynamicProperty>Artikelnummer</DynamicProperty>
+    <DynamicProperty>Titel</DynamicProperty>
+    <DynamicProperty>Beschreibung</DynamicProperty>
+    <DynamicProperty>Kennung</DynamicProperty>
+    <DynamicProperty>Ersetzt durch</DynamicProperty>
+    <DynamicProperty>Ersatz für</DynamicProperty>
+    <DynamicProperty>Entstanden aus</DynamicProperty>
+    <DynamicProperty>Teilenummer</DynamicProperty>
+    <DynamicProperty Hidden="True">Kommentare</DynamicProperty>
+    <DynamicProperty Hidden="True">Inventor Version</DynamicProperty>
+    <DynamicProperty Hidden="True">Inventor Document SubType</DynamicProperty>
+  </DynamicPropertiesCategory>
+  <DynamicPropertiesCategory Category="3D-Konstruktion Schweißbaugruppe" Type="File">
+    <DynamicProperty>Artikelnummer</DynamicProperty>
+    <DynamicProperty>Titel</DynamicProperty>
+    <DynamicProperty>Beschreibung</DynamicProperty>
+    <DynamicProperty>Kennung</DynamicProperty>
+    <DynamicProperty>Ersetzt durch</DynamicProperty>
+    <DynamicProperty>Ersatz für</DynamicProperty>
+    <DynamicProperty>Entstanden aus</DynamicProperty>
+    <DynamicProperty>Teilenummer</DynamicProperty>
+    <DynamicProperty Hidden="True">Kommentare</DynamicProperty>
+    <DynamicProperty Hidden="True">Inventor Version</DynamicProperty>
+    <DynamicProperty Hidden="True">Inventor Document SubType</DynamicProperty>
+  </DynamicPropertiesCategory>
+  <DynamicPropertiesCategory Category="3D-Konstruktion Zeichnung" Type="File">
+    <DynamicProperty>Artikelnummer</DynamicProperty>
+    <DynamicProperty>Titel</DynamicProperty>
+    <DynamicProperty>Beschreibung</DynamicProperty>
+    <DynamicProperty>Kennung</DynamicProperty>
+    <DynamicProperty>Ersetzt durch</DynamicProperty>
+    <DynamicProperty>Ersatz für</DynamicProperty>
+    <DynamicProperty>Entstanden aus</DynamicProperty>
+    <DynamicProperty>Teilenummer</DynamicProperty>
+    <DynamicProperty Hidden="True">Kommentare</DynamicProperty>
+    <DynamicProperty Hidden="True">Inventor Version</DynamicProperty>
+    <DynamicProperty Hidden="True">Inventor Document SubType</DynamicProperty>
+    <DynamicProperty>Geprüft von</DynamicProperty>
+    <DynamicProperty>Kontrolldatum</DynamicProperty>
+    <DynamicProperty>TKZ</DynamicProperty>
+    <DynamicProperty>Bezeichnung 1</DynamicProperty>
+    <DynamicProperty>Bezeichnung 2</DynamicProperty>
+    <DynamicProperty>Beschreibung der Änderung</DynamicProperty>
+    <DynamicProperty>Prüfdatum</DynamicProperty>
+    <DynamicProperty>Geprüft durch</DynamicProperty>
+    <DynamicProperty>Anwendungsversion</DynamicProperty>
+  </DynamicPropertiesCategory>
+  <DynamicPropertiesCategory Category="3D-Konstruktion Präsentation" Type="File">
+    <DynamicProperty>Artikelnummer</DynamicProperty>
+    <DynamicProperty>Titel</DynamicProperty>
+    <DynamicProperty>Beschreibung</DynamicProperty>
+    <DynamicProperty>Kennung</DynamicProperty>
+    <DynamicProperty>Ersetzt durch</DynamicProperty>
+    <DynamicProperty>Ersatz für</DynamicProperty>
+    <DynamicProperty>Entstanden aus</DynamicProperty>
+    <DynamicProperty>Teilenummer</DynamicProperty>
+    <DynamicProperty Hidden="True">Kommentare</DynamicProperty>
+    <DynamicProperty Hidden="True">Inventor Version</DynamicProperty>
+    <DynamicProperty Hidden="True">Inventor Document SubType</DynamicProperty>
+  </DynamicPropertiesCategory>
+  <DynamicPropertiesCategory Category="iPart Familie" Type="File">
+    <DynamicProperty>Titel</DynamicProperty>
+    <DynamicProperty>Beschreibung</DynamicProperty>
+    <DynamicProperty>Material</DynamicProperty>
+    <DynamicProperty>Kennung</DynamicProperty>
+    <DynamicProperty>Ersetzt durch</DynamicProperty>
+    <DynamicProperty>Ersatz für</DynamicProperty>
+    <DynamicProperty>Entstanden aus</DynamicProperty>
+    <DynamicProperty>Teilenummer</DynamicProperty>
+    <DynamicProperty Hidden="True">Kommentare</DynamicProperty>
+    <DynamicProperty Hidden="True">Inventor Version</DynamicProperty>
+    <DynamicProperty Hidden="True">Inventor Document SubType</DynamicProperty>
+  </DynamicPropertiesCategory>
+  <DynamicPropertiesCategory Category="iPart Familienmitglieder" Type="File">
+    <DynamicProperty>Artikelnummer</DynamicProperty>
+    <DynamicProperty>Titel</DynamicProperty>
+    <DynamicProperty>Beschreibung</DynamicProperty>
+    <DynamicProperty>Material</DynamicProperty>
+    <DynamicProperty>Kennung</DynamicProperty>
+    <DynamicProperty>Ersetzt durch</DynamicProperty>
+    <DynamicProperty>Ersatz für</DynamicProperty>
+    <DynamicProperty>Entstanden aus</DynamicProperty>
+    <DynamicProperty>Teilenummer</DynamicProperty>
+    <DynamicProperty Hidden="True">Kommentare</DynamicProperty>
+    <DynamicProperty Hidden="True">Inventor Version</DynamicProperty>
+    <DynamicProperty Hidden="True">Inventor Document SubType</DynamicProperty>
+  </DynamicPropertiesCategory>
+  <DynamicPropertiesCategory Category="iAssembly Familie" Type="File">
+    <DynamicProperty>Titel</DynamicProperty>
+    <DynamicProperty>Beschreibung</DynamicProperty>
+    <DynamicProperty>Material</DynamicProperty>
+    <DynamicProperty>Kennung</DynamicProperty>
+    <DynamicProperty>Ersetzt durch</DynamicProperty>
+    <DynamicProperty>Ersatz für</DynamicProperty>
+    <DynamicProperty>Entstanden aus</DynamicProperty>
+    <DynamicProperty>Teilenummer</DynamicProperty>
+    <DynamicProperty Hidden="True">Kommentare</DynamicProperty>
+    <DynamicProperty Hidden="True">Inventor Version</DynamicProperty>
+    <DynamicProperty Hidden="True">Inventor Document SubType</DynamicProperty>
+  </DynamicPropertiesCategory>
+  <DynamicPropertiesCategory Category="iAssembly Familienmitglieder" Type="File">
+    <DynamicProperty>Artikelnummer</DynamicProperty>
+    <DynamicProperty>Titel</DynamicProperty>
+    <DynamicProperty>Beschreibung</DynamicProperty>
+    <DynamicProperty>Material</DynamicProperty>
+    <DynamicProperty>Kennung</DynamicProperty>
+    <DynamicProperty>Ersetzt durch</DynamicProperty>
+    <DynamicProperty>Ersatz für</DynamicProperty>
+    <DynamicProperty>Entstanden aus</DynamicProperty>
+    <DynamicProperty>Teilenummer</DynamicProperty>
+    <DynamicProperty Hidden="True">Kommentare</DynamicProperty>
+    <DynamicProperty Hidden="True">Inventor Version</DynamicProperty>
+    <DynamicProperty Hidden="True">Inventor Document SubType</DynamicProperty>
+  </DynamicPropertiesCategory>
+  <DynamicPropertiesCategory Category="2D-Konstruktion" Type="File">
+    <DynamicProperty>Artikelnummer</DynamicProperty>
+    <DynamicProperty>Titel</DynamicProperty>
+    <DynamicProperty>Beschreibung</DynamicProperty>
+    <DynamicProperty>Material</DynamicProperty>
+    <DynamicProperty>Kennung</DynamicProperty>
+    <DynamicProperty>Ersetzt durch</DynamicProperty>
+    <DynamicProperty>Ersatz für</DynamicProperty>
+    <DynamicProperty>Entstanden aus</DynamicProperty>
+    <DynamicProperty>Teilenummer</DynamicProperty>
+    <DynamicProperty Hidden="True">Kommentare</DynamicProperty>
+  </DynamicPropertiesCategory>
+  <DynamicPropertiesCategory Category="3D-Konstruktion" Type="File">
+    <DynamicProperty>Titel</DynamicProperty>
+    <DynamicProperty>Beschreibung</DynamicProperty>
+    <DynamicProperty>Material</DynamicProperty>
+    <DynamicProperty>TKZ</DynamicProperty>
+    <DynamicProperty>Bezeichnung 1</DynamicProperty>
+    <DynamicProperty>Bezeichnung 2</DynamicProperty>
+    <DynamicProperty>Ersatz für</DynamicProperty>
+    <DynamicProperty>Artikelnummer</DynamicProperty>
+    <DynamicProperty>Beschreibung der Änderung</DynamicProperty>
+    <DynamicProperty>Geprüft von</DynamicProperty>
+    <DynamicProperty>Prüfdatum</DynamicProperty>
+    <DynamicProperty>Geprüft durch</DynamicProperty>
+    <DynamicProperty>Anwendungsversion</DynamicProperty>
+    <DynamicProperty>MyBooleanProperty</DynamicProperty>
+  </DynamicPropertiesCategory>
+</DynamicProperties>

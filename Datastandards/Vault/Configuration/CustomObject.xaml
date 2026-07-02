@@ -1,0 +1,409 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WPF:MainWindow xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" 
+                xmlns:WPF="clr-namespace:CreateObject.WPF;assembly=CreateObject"
+                xmlns:system="clr-namespace:System;assembly=mscorlib"
+                xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+                xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"                
+                mc:Ignorable="d" x:Name="CustomObjectWindow"
+                ShowInTaskbar="true"
+                Background="#EBEBEB" ResizeMode="CanResizeWithGrip" SizeToContent="WidthAndHeight" WindowStartupLocation="CenterScreen">
+    <WPF:MainWindow.Resources>
+        <Style TargetType="RowDefinition">
+            <Setter Property="Height" Value="35"></Setter>
+        </Style>
+
+        <Style TargetType="Label">
+            <Setter Property="VerticalAlignment" Value="Center"></Setter>
+        </Style>
+
+        <Style TargetType="ComboBox" >
+            <Setter Property="VerticalAlignment" Value="Center"></Setter>
+            <Setter Property="VerticalContentAlignment" Value="Center"></Setter>
+            <Setter Property="Height" Value="28"></Setter>
+            <Setter Property="Background" Value="#FFFFF6E4"/>
+        </Style>
+
+        <Style TargetType="TextBox">
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center"></Setter>
+            <Setter Property="Background" Value="#FFFFF6E4" />
+            <Setter Property="Height" Value="28"></Setter>
+        </Style>
+
+        <Style TargetType="GroupBox">
+            <Setter Property="BorderThickness" Value="1"></Setter>
+            <Setter Property="BorderBrush" Value="Orange"></Setter>
+            <Setter Property="Margin" Value="5"></Setter>
+            <Setter Property="Background" Value="White"></Setter>
+        </Style>
+
+        <Style TargetType="Border">
+            <Setter Property="BorderBrush" Value="Orange"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Padding" Value="5"/>
+        </Style>
+
+        <Style x:Key="NumSchmCtrlStyle" TargetType="{x:Type WPF:DSNumSchemeCtrl}">
+            <Setter Property="Height" Value="28" />
+            <Setter Property="ToolTipService.ShowOnDisabled" Value="True" />
+            <Setter Property="BorderBrush" Value="Gray" />
+            <Setter Property="BorderThickness" Value="0,1,1,0" />
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding EditMode}" Value="True">
+                    <Setter Property="Visibility" Value="Collapsed" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="DocTypeComboStyle" 
+                TargetType="{x:Type ComboBox}"
+                BasedOn="{StaticResource {x:Type ComboBox}}">
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding CreateMode}" Value="True">
+                    <Setter Property="DisplayMemberPath" Value="Name"/>
+                    <Setter Property="SelectedValuePath" Value="FullName"/>
+                    <Setter Property="SelectedValue" Value="{Binding TemplatePath}"/>
+                    <Setter Property="SelectedIndex" Value="0"/>
+                    <Setter Property="ItemsSource" Value="{Binding PsList[MuM_TemplateFolders], Mode=OneTime}"/>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding EditMode}" Value="True">
+                    <Setter Property="IsEnabled" Value="False"/>
+                    <Setter Property="Text"  Value="{Binding UIString[LBL27]}"/>
+                    <Setter Property="IsEditable" Value="True"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="TemplateCbStyle" 
+                TargetType="{x:Type ComboBox}"
+                BasedOn="{StaticResource {x:Type ComboBox}}">
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding CreateMode}" Value="True">
+                    <Setter Property="IsSynchronizedWithCurrentItem" Value="True"/>
+                    <Setter Property="SelectedItem" Value="{Binding SelectedTemplate}"/>
+                    <Setter Property="ItemsSource" Value="{Binding Templates}"/>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding EditMode}" Value="True">
+                    <Setter Property="IsEnabled" Value="False"/>
+                    <Setter Property="Text"  Value="{Binding UIString[LBL27]}"/>
+                    <Setter Property="IsEditable" Value="True"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="CategoriesCBStyle" 
+                TargetType="{x:Type ComboBox}"
+                BasedOn="{StaticResource {x:Type ComboBox}}">
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding CreateMode}" Value="True">
+                    <Setter Property="DisplayMemberPath" Value="Name"/>
+                    <Setter Property="SelectedItem" Value="{Binding DynamicPropertiesCategory}"/>
+                    <Setter Property="SelectedValuePath" Value="Name"/>
+                    <Setter Property="SelectedValue" Value="{Binding Prop[_Category].Value}"/>
+                    <Setter Property="ItemsSource" Value="{Binding PsList[GetCategories], Mode=OneTime}"/>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding EditMode}" Value="True">
+                    <Setter Property="IsEnabled" Value="False"/>
+                    <Setter Property="Text"  Value="{Binding Prop[_Category].Value}"/>
+                    <Setter Property="IsEditable" Value="True"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <!--Aktiviert die ComboBox sofern Nummernschemas gefunden wurden. Werden keine gefunden, wird die Box Collapsed-->
+        <Style x:Key="NumSchmsCbStyle" 
+                TargetType="{x:Type ComboBox}"
+                BasedOn="{StaticResource {x:Type ComboBox}}">
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding CreateMode}" Value="True">
+                    <Setter Property="DisplayMemberPath" Value="Name"/>
+                    <Setter Property="SelectedValuePath" Value="Name"/>
+                    <Setter Property="SelectedValue" Value="{Binding Prop[_NumSchm].Value}"/>
+                    <Setter Property="ItemsSource" Value="{Binding PsList[GetNumSchms], Mode=OneTime}"/>
+                    <Setter Property="Margin" Value="0,2,0,0"/>
+                </DataTrigger>
+                <MultiDataTrigger>
+                    <MultiDataTrigger.Conditions>
+                        <Condition Binding="{Binding CreateMode}" Value="True" />
+                        <Condition Binding="{Binding HasItems, RelativeSource={RelativeSource Self}}" Value="False"/>
+                    </MultiDataTrigger.Conditions>
+                    <Setter Property="Visibility" Value="Collapsed"/>
+                </MultiDataTrigger>
+                <DataTrigger Binding="{Binding EditMode}" Value="True">
+                    <Setter Property="Visibility" Value="Collapsed"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Dynamische Eigenschaften Data Grid-->
+        <Style x:Key="DynamicDataGridStyle" TargetType="DataGrid">
+            <Setter Property="Margin" Value="10,0,10,0"></Setter>
+            <Setter Property="AutoGenerateColumns" Value="False"></Setter>
+            <Setter Property="HeadersVisibility" Value="Column"></Setter>
+            <Setter Property="ItemsSource" Value="{Binding DynamicProperties}"></Setter>
+            <Setter Property="ScrollViewer.CanContentScroll" Value="True"></Setter>
+            <Setter Property="Background" Value="White"></Setter>
+            <Setter Property="BorderBrush" Value="Orange"></Setter>
+            <Setter Property="BorderThickness" Value="1"></Setter>
+            <Setter Property="GridLinesVisibility" Value="None"></Setter>
+            <Setter Property="HorizontalAlignment" Value="Left"></Setter>
+            <Setter Property="EnableRowVirtualization" Value="False"></Setter>
+        </Style>
+
+        <!--Labels der Dynamischen Eigenschaften-->
+        <Style x:Key="DynamicDataGridLabelStyle" TargetType="{x:Type DataGridCell}">
+            <Setter Property="MinWidth" Value="160"></Setter>
+            <Setter Property="KeyboardNavigation.IsTabStop" Value="False" />
+            <Setter Property="Height" Value="Auto" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="VerticalAlignment" Value="Center"></Setter>
+            <Setter Property="IsHitTestVisible" Value="False"></Setter>
+        </Style>
+
+        <!-- Darstellung der Eigenschaften im DynGrid für Vault Eingabemasken allgemein -->
+        <Style x:Key="DynamicDataGridCellStyle" TargetType="{x:Type DataGridCell}">
+            <Setter Property="KeyboardNavigation.IsTabStop" Value="False" />
+            <Setter Property="Height" Value="32"></Setter>
+            <Setter Property="VerticalAlignment" Value="Center"></Setter>
+            <Setter Property="Margin" Value="0,0,3,0"></Setter>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate>
+                        <ComboBox ItemsSource="{Binding ListValues}"
+                                  Text="{WPF:ValidatedBinding Value, StringFormat=N}" IsEditable="True"
+                                  BorderThickness="1" />
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsSelected" Value="True">
+                    <Setter Property="Background" Value="{DynamicResource {x:Static SystemColors.HighlightBrushKey}}" />
+                    <Setter Property="Foreground" Value="{DynamicResource {x:Static SystemColors.HighlightTextBrushKey}}" />
+                    <Setter Property="BorderBrush" Value="{DynamicResource {x:Static SystemColors.HighlightBrushKey}}" />
+                </Trigger>
+                <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                    <Setter Property="BorderBrush" Value="{DynamicResource {x:Static DataGrid.FocusBorderBrushKey}}" />
+                </Trigger>
+                <DataTrigger Binding="{Binding ListValues.Count}" Value="0">
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate>
+                                <TextBox Text="{WPF:ValidatedBinding Value, StringFormat=N}" BorderThickness="1"/>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Typ}" Value="DateTime">
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate>
+                                <DatePicker SelectedDate="{WPF:ValidatedBinding Value, ConverterCulture=de-DE}" SelectedDateFormat="Short" VerticalAlignment="Center"/>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Typ}" Value="Bool">
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate>
+                                <ComboBox Text="{WPF:ValidatedBinding Value}" IsEditable="True">
+                                    <ComboBoxItem Content="True" />
+                                    <ComboBoxItem Content="False" />
+                                </ComboBox>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding EnforceListValues}" Value="True">
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate>
+                                <ComboBox ItemsSource="{Binding ListValues}" Text="{WPF:ValidatedBinding Value}"
+                                  IsEditable="False"/>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </DataTrigger>
+                <!-- Schreibgeschütze Felder -->
+                <!-- Folgende Felder sollen in der Vault Datenmaske als nicht bearbeitbar dargestellt werden -->
+                <DataTrigger Binding="{Binding Name}" Value="Material">
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate>
+                                <TextBox Text="{WPF:ValidatedBinding Value, StringFormat=N}" BorderThickness="1" IsEnabled="False"/>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Name}" Value="Länge">
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate>
+                                <TextBox Text="{WPF:ValidatedBinding Value, StringFormat=N}" BorderThickness="1" IsEnabled="False"/>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Name}" Value="Breite">
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate>
+                                <TextBox Text="{WPF:ValidatedBinding Value, StringFormat=N}" BorderThickness="1" IsEnabled="False"/>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Name}" Value="Höhe">
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate>
+                                <TextBox Text="{WPF:ValidatedBinding Value, StringFormat=N}" BorderThickness="1" IsEnabled="False"/>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Name}" Value="Inhaltscenter Länge">
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate>
+                                <TextBox Text="{WPF:ValidatedBinding Value, StringFormat=N}" BorderThickness="1" IsEnabled="False"/>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+
+    </WPF:MainWindow.Resources>
+    <WPF:MainWindow.InputBindings>
+        <KeyBinding Key="I" Modifiers="Control" Command="{Binding PsCmd[MuM_AnalysisService]}"/>
+    </WPF:MainWindow.InputBindings>
+    <ScrollViewer HorizontalScrollBarVisibility="Auto">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"></RowDefinition>
+                <RowDefinition Height="auto"></RowDefinition>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"></ColumnDefinition>
+            </Grid.ColumnDefinitions>
+            <TabControl Margin="5">
+                <TabItem x:Name="MainTab" Header="{Binding UIString[TAB4], FallbackValue=Metadata}">
+                    <Grid Margin="10">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="360"/>
+                            <ColumnDefinition Width="auto"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid Margin="0,0,5,0">
+                            <Grid.RowDefinitions>
+                                <RowDefinition />
+                                <RowDefinition Height="auto"/>
+                                <RowDefinition Height="auto"/>
+                                <RowDefinition />
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="120"/>
+                                <ColumnDefinition Width="1*"/>
+                            </Grid.ColumnDefinitions>
+                            <Label Content="{Binding UIString[LBL8], FallbackValue=Category}" Grid.Row="0" />
+                            <ComboBox x:Name="Categories" 
+                                      Grid.Row="0" Grid.Column="1"                                       
+                                      DisplayMemberPath="Name" SelectedItem="{Binding DynamicPropertiesCategory}"
+                                      SelectedValuePath="Name" SelectedValue="{Binding Prop[_Category].Value}"
+                                      ItemsSource="{Binding PsList[GetCategories], Mode=OneTime}"
+                                      IsEnabled="{Binding CreateMode}"/>
+                            <Label Content="{Binding UIString[LBL10], FallbackValue=Number Scheme}" Grid.Column="0" Grid.Row="1" Visibility="{Binding Visibility, ElementName=NumSchms}"/>
+                            <ComboBox x:Name="NumSchms" DisplayMemberPath="Name"
+                                        SelectedValuePath="Name"
+                                        SelectedValue="{Binding Prop[_NumSchm].Value}"
+                                        ItemsSource="{Binding PsList[GetNumSchms], Mode=OneTime}"
+                                        Grid.Row="1" Grid.Column="1" 
+                                        Margin="0,5"/>
+                            <Label x:Name="lblProjectNumber" 
+                                   Grid.Column="0" Grid.Row="2"
+                                   Content="{Binding UIString[LBL31], FallbackValue=Number}"
+                                   Visibility="{Binding Visibility, ElementName=DSNumSchmsCtrl}" Height="Auto" />
+                            <Label Content="{Binding UIString[LBL19], FallbackValue=Name}" Grid.Column="0" Grid.Row="4" 
+                                   Visibility="{Binding Visibility, ElementName=CUSTOMOBJECTNAME}"/>
+                            <WPF:DSNumSchemeCtrl x:Name="DSNumSchmsCtrl" Style="{StaticResource NumSchmCtrlStyle}"
+                                                 GeneratedNumberProperty="_GeneratedNumber"
+                                                 Grid.Row="2" Grid.Column="1"
+                                                 Scheme="{Binding SelectedItem, ElementName=NumSchms}"
+                                                 Visibility="{Binding Visibility, ElementName=NumSchms}"
+                                                 Margin="0,5"/>
+                            <TextBox x:Name="CUSTOMOBJECTNAME"
+                                     Text="{Binding Name}" 
+                                     Grid.Column="1" Grid.Row="4"   
+                                     IsEnabled="{Binding CreateMode}"/>
+                        </Grid>
+                        <DataGrid x:Name="DSDynCatPropGrid" Style="{StaticResource DynamicDataGridStyle}"
+                                  Grid.Row="0" 
+                                  Grid.Column="1" 
+                                  Grid.RowSpan="2"                          
+                                  Width="550">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Binding="{Binding Name}" CellStyle="{StaticResource DynamicDataGridLabelStyle}"
+                                                IsReadOnly="True"
+                                                CanUserReorder="False"
+                                                CanUserSort="False">
+                                    <DataGridTextColumn.HeaderTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding DataContext.UIString[LBL64], FallbackValue=Property Name, RelativeSource={RelativeSource AncestorType={x:Type DataGrid}}}" />
+                                        </DataTemplate>
+                                    </DataGridTextColumn.HeaderTemplate>
+                                </DataGridTextColumn>
+                                <DataGridTextColumn Binding="{Binding Value}"
+                                                    Width="*"
+                                                    CellStyle="{StaticResource DynamicDataGridCellStyle}" 
+                                                    IsReadOnly="True">
+                                    <DataGridTextColumn.HeaderTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding DataContext.UIString[LBL65], FallbackValue=Property Value, RelativeSource={RelativeSource AncestorType={x:Type DataGrid}}}" />
+                                        </DataTemplate>
+                                    </DataGridTextColumn.HeaderTemplate>
+                                </DataGridTextColumn>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </Grid>
+                </TabItem>
+                <TabItem Header="{Binding UIString[LBL7], FallbackValue=Comments}">
+                    <Grid Margin="5">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="auto"></RowDefinition>
+                        </Grid.RowDefinitions>
+                        <TextBox AcceptsReturn="True" MinHeight="250" MinWidth="650" Padding="5" VerticalAlignment="Top" VerticalContentAlignment="Top" Text="{Binding Prop[_XLTN_Comments].Value}" VerticalScrollBarVisibility="Visible"></TextBox>
+                    </Grid>
+                </TabItem>
+            </TabControl>
+            <Grid Grid.Row="1" Margin="0,5,5,15" VerticalAlignment="Bottom" HorizontalAlignment="Right">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="auto" />
+                    <ColumnDefinition Width="auto" />
+                </Grid.ColumnDefinitions>
+                <Button Content="{Binding UIString[BTN1], FallbackValue=OK}" 
+                        Command="{Binding CloseWindowCommand, ElementName=CustomObjectWindow}"  
+                        IsDefault="True" 
+                        IsEnabled="{Binding IsNotReadonly}" 
+                        Grid.Column="0" 
+                        HorizontalAlignment="Right" 
+                        Width="80"
+                        Margin="0,0,5,0"/>
+                <Button Content="{Binding UIString[BTN2], FallbackValue=Cancel}" 
+                        Grid.Column="1" 
+                        HorizontalAlignment="Right" 
+                        IsCancel="True" 
+                        Width="80"
+                         Margin="5,0,0,0"
+                        Command="{Binding CancelWindowCommand, ElementName=CustomObjectWindow}"/>
+            </Grid>
+        </Grid>
+    </ScrollViewer>
+</WPF:MainWindow>

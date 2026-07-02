@@ -22,3 +22,20 @@ function Set-MuMVaultEntityAttribs {
 		$vault.PropertyService.SetEntityAttribute($entityId, $namespace, $v.Name, $v.Value)
 	}
 }
+
+function Get-MuMVaultEntityAttribs {
+	[OutputType([pscustomobject])]
+	Param (
+		[Parameter(Mandatory)]
+		[long] $entityId,
+		[Parameter(Mandatory)]
+		[string] $namespace
+	)
+
+	$data = $vault.PropertyService.GetEntityAttributes($entityId, $namespace)
+	$hash = @{ }
+	foreach ($d in $data) {
+		$hash[$d.Attr] = $d.Val
+	}
+	return [pscustomobject]$hash
+}

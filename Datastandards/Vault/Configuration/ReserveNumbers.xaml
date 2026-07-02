@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WPF:MainWindow xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" 
+                xmlns:WPF="clr-namespace:CreateObject.WPF;assembly=CreateObject"
+                xmlns:system="clr-namespace:System;assembly=mscorlib"
+                xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+                xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"                
+                mc:Ignorable="d" x:Name="ReserveNumberWindow"
+                ShowInTaskbar="true"
+                Background="White" Width="auto"  ResizeMode="NoResize" SizeToContent="WidthAndHeight" WindowStartupLocation="CenterScreen">
+    <WPF:MainWindow.Resources>
+        <Style TargetType="RowDefinition">
+            <Setter Property="Height" Value="32"></Setter>
+        </Style>
+        <Style TargetType="{x:Type TextBox}">
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center"></Setter>
+            <Setter Property="Background" Value="#FFFFF6E4" />
+            <Setter Property="Height" Value="28"></Setter>
+        </Style>
+        
+        <Style TargetType="{x:Type Label}" BasedOn="{StaticResource {x:Type Label}}">
+            <Setter Property="Margin" Value="0,0,0,0"/>
+            <Setter Property="Height" Value="26"/>
+            <Setter Property="VerticalAlignment" Value="Stretch"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+        </Style>
+
+        <Style x:Key="lblRequired" TargetType="{x:Type Label}" BasedOn="{StaticResource {x:Type Label}}">
+            <Setter Property="TextBlock.FontWeight" Value="Bold" />
+        </Style>
+        <Style x:Key="Required" TargetType="{x:Type TextBox}" BasedOn="{StaticResource {x:Type TextBox}}">
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding Text, RelativeSource={RelativeSource Self}}" Value="">
+                    <Setter Property="BorderBrush" Value="Red"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <ControlTemplate x:Key="validationTemplate">
+            <Grid>
+                <Label Foreground="Red" HorizontalAlignment="Right" VerticalAlignment="Center">Please insert a integer</Label>
+                <Border BorderThickness="1" BorderBrush="Red">
+                    <AdornedElementPlaceholder />
+                </Border>
+            </Grid>
+        </ControlTemplate>
+
+        <Style TargetType="{x:Type ComboBox}" BasedOn="{StaticResource {x:Type ComboBox}}">
+            <Setter Property="Height" Value="26"/>
+            <Setter Property="Margin" Value="0,0,0,0"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalAlignment" Value="Stretch"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsReadonly}" Value="True">
+                    <Setter Property="IsEnabled" Value="False"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style TargetType="{x:Type Button}" BasedOn="{StaticResource {x:Type Button}}">
+            <Setter Property="Height" Value="26"/>
+            <Setter Property="Margin" Value="0,0,0,0"/>
+        </Style>
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+
+        <Style x:Key="NumSchmStyle" TargetType="{x:Type ComboBox}" BasedOn="{StaticResource {x:Type ComboBox}}">
+            <!--<Setter Property="Visibility" Value="Collapsed"/>-->
+            <Setter Property="IsEnabled" Value="{Binding Items.Count, RelativeSource={RelativeSource Self}}"/>
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding CreateMode}" Value="True">
+                    <Setter Property="ItemsSource" Value="{Binding PsList[GetNumSchms]}"/>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding EditMode}" Value="True">
+                    <Setter Property="Visibility" Value="Collapsed"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="NumSchmCtrlStyle" TargetType="{x:Type WPF:DSNumSchemeCtrl}">
+            <Setter Property="Height" Value="26"/>
+            <!--<Setter Property="Visibility" Value="Collapsed"/>-->
+            <Setter Property="ToolTipService.ShowOnDisabled" Value="True"/>
+            <Setter Property="ToolTip" Value="{Binding UIString[MSDCE_TT28]}"/>
+
+        </Style>
+    </WPF:MainWindow.Resources>
+    <WPF:MainWindow.InputBindings>
+        <KeyBinding Key="I" Modifiers="Control" Command="{Binding PsCmd[MuM_AnalysisService]}"/>
+    </WPF:MainWindow.InputBindings>
+    <WPF:MainWindow.Style>
+        <Style TargetType="{x:Type WPF:MainWindow}">
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsNewEntryDialog}" Value="True">
+                    <Setter Property="Title" Value="{Binding UIString[LBL88], FallbackValue=Reserve Numbers}"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+    </WPF:MainWindow.Style>
+    <Grid Margin="10" >
+        <Grid.RowDefinitions>
+            <RowDefinition />
+            <RowDefinition />
+            <RowDefinition />
+            <RowDefinition Height="auto"/>
+            <RowDefinition />
+            <RowDefinition />
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="140"/>
+            <ColumnDefinition MinWidth="280"/>
+
+        </Grid.ColumnDefinitions>
+
+        <Label Content="{Binding UIString[LBL10], FallbackValue=Number Scheme}" Grid.Row="0" FontWeight="Bold" />
+        <ComboBox x:Name="NumSchms" ItemsSource="{Binding PsList[GetNumSchms], Mode=OneTime}" DisplayMemberPath="Name" Grid.Column="1" SelectedIndex="0" IsTabStop="False"/>
+        
+        <WPF:DSNumSchemeCtrl x:Name="NUMSCHEME" IsEnabled="{Binding IsEnabled, ElementName=NumSchms}" Scheme="{Binding SelectedItem, ElementName=NumSchms}"  GeneratedNumberProperty="_GeneratedNumber" Grid.Row="1" Grid.Column="1" Height="Auto" MinHeight="26" IsTabStop="False"/>
+        
+        <Label Content="{Binding UIString[LBL86], FallbackValue=Quantity}" Grid.Column="0" Grid.Row="2" Style="{StaticResource lblRequired}" />
+        <TextBox Grid.Column="1" Grid.Row="2" x:Name="TotalNum" Style="{StaticResource Required}"  Width="60" HorizontalContentAlignment="Center" HorizontalAlignment="Left" TabIndex="0"/>
+
+        <Label Content="{Binding UIString[LBL87], FallbackValue=Generated Numbers}" Grid.Column="0" Grid.Row="3" VerticalAlignment="Top"/>
+        <TextBox Grid.Column="1" Grid.Row="3" x:Name="Range" VerticalScrollBarVisibility="Auto" MinHeight="150" MaxHeight="150" IsEnabled="True" IsReadOnly="True"  />
+    
+
+        <Grid Grid.Row="6" Grid.ColumnSpan="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="80" />
+                <ColumnDefinition Width="20" />
+                <ColumnDefinition Width="80" />
+            </Grid.ColumnDefinitions>
+            <Button x:Name="Generate" Content="{Binding UIString[LBL85], FallbackValue=Generate}" Command="{Binding PsCmd[MuM_ReserveNumbers]}" Grid.Column="1" HorizontalAlignment="Right" Width="80" IsEnabled="True" IsDefault="True"/>
+            <Button Content="{Binding UIString[BTN2], FallbackValue=Cancel}" Grid.Column="3" HorizontalAlignment="Right"  Width="80" Command="{Binding CancelWindowCommand, ElementName=ReserveNumberWindow}" IsCancel="True"/>
+
+        </Grid>
+    </Grid>
+</WPF:MainWindow>

@@ -1,0 +1,19 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<UserControl xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Name="MainWindow"
+             xmlns:behaviours="clr-namespace:Common.Wpf;assembly=Common"
+             behaviours:TabTitleBehavior.TabTitle="$UIString[LBL7]"
+             xmlns:WPF="clr-namespace:CreateObject.WPF;assembly=CreateObject">
+    <UserControl.Resources>
+
+    </UserControl.Resources>
+    <UserControl.InputBindings>
+        <KeyBinding Key="I" Modifiers="Control" Command="{Binding PsCmd[MuM_AnalysisService]}"/>
+    </UserControl.InputBindings>
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
+        <Grid>
+            <TextBox VerticalAlignment="Top" Height="auto" Width="auto" MinHeight="250" VerticalContentAlignment="Top" Background="#FFFFF6E4" VerticalScrollBarVisibility="Auto" Margin="5" Text="{Binding Prop[_XLTN_Comments].Value}" IsReadOnly="True" ></TextBox>
+        </Grid>
+    </ScrollViewer>
+</UserControl>
